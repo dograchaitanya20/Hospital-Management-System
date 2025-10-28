@@ -19,6 +19,13 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
     hasVisited,
     address,
   } = req.body;
+
+  // Phone number validation: must be 10 digits
+  if (!phone || phone.length !== 10) {
+    return next(new ErrorHandler("Phone number must be 10 digits", 400));
+  }
+
+  // Validate all required fields
   if (
     !firstName ||
     !lastName ||
@@ -35,12 +42,15 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
   ) {
     return next(new ErrorHandler("Please Fill Full Form!", 400));
   }
+
+  // Check if the doctor exists
   const isConflict = await User.find({
     firstName: doctor_firstName,
     lastName: doctor_lastName,
     role: "Doctor",
     doctorDepartment: department,
   });
+
   if (isConflict.length === 0) {
     return next(new ErrorHandler("Doctor not found", 404));
   }
@@ -53,8 +63,11 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
       )
     );
   }
+
   const doctorId = isConflict[0]._id;
   const patientId = req.user._id;
+
+  // Create the appointment
   const appointment = await Appointment.create({
     firstName,
     lastName,
@@ -74,6 +87,7 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
     doctorId,
     patientId,
   });
+
   res.status(200).json({
     success: true,
     appointment,
@@ -88,31 +102,39 @@ export const getAllAppointments = catchAsyncErrors(async (req, res, next) => {
     appointments,
   });
 });
+
 export const updateAppointmentStatus = catchAsyncErrors(
   async (req, res, next) => {
     const { id } = req.params;
     let appointment = await Appointment.findById(id);
+
     if (!appointment) {
       return next(new ErrorHandler("Appointment not found!", 404));
     }
+
     appointment = await Appointment.findByIdAndUpdate(id, req.body, {
       new: true,
       runValidators: true,
       useFindAndModify: false,
     });
+
     res.status(200).json({
       success: true,
       message: "Appointment Status Updated!",
     });
   }
 );
+
 export const deleteAppointment = catchAsyncErrors(async (req, res, next) => {
   const { id } = req.params;
   const appointment = await Appointment.findById(id);
+
   if (!appointment) {
     return next(new ErrorHandler("Appointment Not Found!", 404));
   }
+
   await appointment.deleteOne();
+
   res.status(200).json({
     success: true,
     message: "Appointment Deleted!",

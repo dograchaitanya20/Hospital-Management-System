@@ -11,26 +11,41 @@ const MessageForm = () => {
 
   const handleMessage = async (e) => {
     e.preventDefault();
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+    // Check required fields
+    if (!firstName || !lastName || !email || !phone || !message) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+    // validate phone: must be exactly 10 digits
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(phone)) {
+      toast.error("Please enter a valid 10-digit phone number.");
+      return;
+    }
     try {
-      await axios
-        .post(
-          "http://localhost:5000/api/v1/message/send",
-          { firstName, lastName, email, phone, message },
-          {
-            withCredentials: true,
-            headers: { "Content-Type": "application/json" },
-          }
-        )
-        .then((res) => {
-          toast.success(res.data.message);
-          setFirstName("");
-          setLastName("");
-          setEmail("");
-          setPhone("");
-          setMessage("");
-        });
+      const res = await axios.post(
+        "http://localhost:5000/api/v1/message/send",
+        { firstName, lastName, email, phone, message },
+        {
+          withCredentials: true,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      toast.success(res.data.message);
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
     } catch (error) {
-      toast.error(error.response.data.message);
+      console.error("Message send error:", error);
+      toast.error(error?.response?.data?.message || "Failed to send message.");
     }
   };
 
@@ -61,7 +76,7 @@ const MessageForm = () => {
               onChange={(e) => setEmail(e.target.value)}
             />
             <input
-              type="number"
+              type="text"
               placeholder="Mobile Number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}

@@ -1,6 +1,6 @@
 import express from "express";
 import { dbConnection } from "./database/dbConnection.js";
-import { config } from "dotenv";
+import dotenv from "dotenv"; // ✅ changed from config import
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import fileUpload from "express-fileupload";
@@ -9,16 +9,23 @@ import messageRouter from "./router/messageRouter.js";
 import userRouter from "./router/userRouter.js";
 import appointmentRouter from "./router/appointmentRouter.js";
 
-const app = express();
-config({ path: "./config.env" });
+// ✅ Load environment variables FIRST
+dotenv.config({ path: "./.env" }); // or "./backend/.env" if your .env is inside backend folder
 
+const app = express();
+
+// ✅ CORS middleware
 app.use(
   cors({
-    origin: [process.env.FRONTEND_URL_ONE, process.env.FRONTEND_URL_TWO],
-    method: ["GET", "POST", "DELETE", "PUT"],
-    credentials: true,
+    origin: "http://localhost:5173", // frontend URL
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true, // allow cookies
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+// ✅ Handle preflight requests
+app.options("*", cors());
 
 app.use(cookieParser());
 app.use(express.json());
@@ -30,11 +37,16 @@ app.use(
     tempFileDir: "/tmp/",
   })
 );
+
+// ✅ Connect to database (now env vars are available)
+dbConnection();
+
+// Routes
 app.use("/api/v1/message", messageRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/appointment", appointmentRouter);
 
-dbConnection();
-
+// Error middleware
 app.use(errorMiddleware);
+
 export default app;

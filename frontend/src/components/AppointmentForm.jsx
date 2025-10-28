@@ -164,7 +164,9 @@ const AppointmentForm = () => {
                 );
               })}
             </select>
-            {/* <select
+
+
+            {/* { <select
               value={`${doctorFirstName} ${doctorLastName}`}
               onChange={(e) => {
                 const [firstName, lastName] = e.target.value.split(" ");
@@ -184,7 +186,9 @@ const AppointmentForm = () => {
                     {doctor.firstName} {doctor.lastName}
                   </option>
                 ))}
-            </select> */}
+            </select> } */}
+
+
             <select
               value={JSON.stringify({
                 firstName: doctorFirstName,

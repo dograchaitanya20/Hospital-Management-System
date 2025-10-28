@@ -20,31 +20,38 @@ const Register = () => {
 
   const handleRegistration = async (e) => {
     e.preventDefault();
+
+    // validate phone: must be exactly 10 digits
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(phone)) {
+      toast.error("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
     try {
-      await axios
-        .post(
-          "http://localhost:5000/api/v1/user/patient/register",
-          { firstName, lastName, email, phone, nic, dob, gender, password },
-          {
-            withCredentials: true,
-            headers: { "Content-Type": "application/json" },
-          }
-        )
-        .then((res) => {
-          toast.success(res.data.message);
-          setIsAuthenticated(true);
-          navigateTo("/");
-          setFirstName("");
-          setLastName("");
-          setEmail("");
-          setPhone("");
-          setNic("");
-          setDob("");
-          setGender("");
-          setPassword("");
-        });
+      const res = await axios.post(
+        "http://localhost:5000/api/v1/user/patient/register",
+        { firstName, lastName, email, phone, nic, dob, gender, password },
+        {
+          withCredentials: true,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      toast.success(res.data.message);
+      setIsAuthenticated(true);
+      navigateTo("/");
+      setFirstName("");
+      setLastName("");
+      setEmail("");
+      setPhone("");
+      setNic("");
+      setDob("");
+      setGender("");
+      setPassword("");
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(
+        error.response?.data?.message || "Registration failed. Please try again."
+      );
     }
   };
 
@@ -78,13 +85,13 @@ const Register = () => {
           </div>
           <div>
             <input
-              type="text"
+              type="text" // changed from number to text
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <input
-              type="number"
+              type="text" // changed from number to text to preserve leading zeros and validate manually
               placeholder="Mobile Number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}

@@ -11,26 +11,23 @@ const Biography = ({imageUrl}) => {
           <p>Biography</p>
           <h3>Who We Are</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus
-            blanditiis sequi aperiam. Debitis fugiat harum ex maxime illo
-            consequatur mollitia voluptatem omnis nihil nesciunt beatae esse
-            ipsam, sapiente totam aspernatur porro ducimus aperiam nisi. Ex
-            magnam voluptatum consectetur reprehenderit fugiat recusandae aut
-            similique illum natus velit, praesentium nostrum nesciunt. Deleniti,
-            nesciunt laboriosam totam iusto!
-          </p>
-          <p>We are all in 2024!</p>
-          <p>We are working on a MERN STACK PROJECT.</p>
+            ZeeCare Medical Institute is a premier healthcare institute located in
+        Punjab, India. We are dedicated to providing exceptional medical
+        services with compassion, integrity, and professionalism.
+          </p>          
+          <p>Our team consists of experienced doctors, skilled nurses, and
+        healthcare professionals committed to delivering personalized care
+        tailored to each patient’s needs. We believe in a holistic approach
+        to health, focusing on both prevention and treatment.</p>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores
-            assumenda exercitationem accusamus sit repellendus quo optio dolorum
-            corporis corrupti. Quas similique vel minima veniam tenetur
-            obcaecati atque magni suscipit laboriosam! Veniam vitae minus nihil
-            cupiditate natus provident. Ex illum quasi pariatur odit nisi
-            voluptas illo qui ipsum mollitia. Libero, assumenda?
+            Equipped with modern facilities and state-of-the-art technology, we
+        strive to ensure every patient receives the highest standard of care
+        in a safe and welcoming environment.
           </p>
-          <p>Lorem ipsum dolor sit amet!</p>
-          <p>Coding is fun!</p>
+          <p>At ZeeCare Medical Institute, your health and well-being are our top
+        priorities. We are passionate about advancing healthcare and guiding
+        our patients on a journey toward optimal health and wellness.</p>
+         
         </div>
       </div>
     </>
